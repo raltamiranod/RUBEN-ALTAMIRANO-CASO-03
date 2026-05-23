@@ -1,0 +1,55 @@
+@startuml Caso-03-Inventario-Tienda-Escolar
+
+title Modelo de Clases - Sistema de Inventario de Tienda Escolar
+
+' ==========================================
+' CLASE PRODUCTO
+' ==========================================
+class Producto {
+  - __codigo: str
+  - __nombre: str
+  - __precio: float
+  - __stock: int
+  
+  + __init__(codigo, nombre, precio, stock)
+  + {property} codigo(): str
+  + {property} nombre(): str
+  + {property} precio(): float
+  + {property} stock(): int
+  + hay_stock(cantidad): bool
+  + modificar_stock(cantidad): bool
+  + mostrar_info(): void
+}
+
+' ==========================================
+' CLASE INVENTARIO
+' ==========================================
+class Inventario {
+  - __productos: List[Producto]
+  
+  + __init__()
+  + agregar_producto(producto): void
+  + buscar_producto(codigo): Producto
+  + actualizar_stock(codigo, cantidad): void
+  + consultar_stock(codigo): int
+  + mostrar_productos(): void
+}
+
+' ==========================================
+' RELACIONES
+' ==========================================
+Inventario "1" *-- "0..*" Producto : contiene
+
+note right of Producto
+  Controla su propio stock
+  Evita valores negativos
+  Propiedades de acceso de lectura
+end note
+
+note right of Inventario
+  Gestiona lista de productos
+  Busca por código
+  Delega cambios a Producto
+end note
+
+@enduml
